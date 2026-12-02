@@ -1,31 +1,40 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, Syne, JetBrains_Mono } from "next/font/google";
+import { MotionEffects } from "@/components/MotionEffects";
 import "./globals.css";
 
-const inter = Inter({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
 });
 
-const ibmPlex = IBM_Plex_Mono({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["600", "700", "800"],
+  variable: "--font-editorial",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "AAS-AI.tech | Industrial AI, IoT, Embedded & Intelligent Engineering",
+  title: "Anagha Agile Systems | AAS-AI.tech — Intelligent Industrial Engineering",
   description:
-    "AAS engineers integrated industrial AI, embedded hardware, IoT, edge intelligence, computer vision and enterprise software solutions for smarter manufacturing and industrial operations.",
+    "Anagha Agile Systems (AAS-AI.tech) engineers integrated industrial AI, embedded hardware, IoT, edge intelligence, computer vision, and enterprise platforms for autonomous manufacturing.",
   openGraph: {
-    title: "Engineering the Intelligence Behind the Autonomous Industrial Future.",
+    title: "Anagha Agile Systems — Engineering the Autonomous Industrial Future",
     description:
-      "Full-stack Intelligent Industrial Engineering — from physical assets to intelligent operations.",
+      "Full-stack Intelligent Industrial Engineering — from physical assets to deterministic AI operations.",
   },
 };
 
@@ -35,8 +44,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlex.variable}`}>
-      <body className="bg-midnight text-ice antialiased font-sans">{children}</body>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${syne.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="bg-[#F4F7FC] text-[#071A35] antialiased font-sans selection:bg-[#38D9F5]/30 selection:text-[#071A35]">
+        <MotionEffects />
+        {children}
+      </body>
     </html>
   );
 }
