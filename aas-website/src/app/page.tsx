@@ -214,8 +214,74 @@ export default function Home() {
     setFormStatus("submitted");
   };
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://aas-ai.tech/#organization",
+        name: "Anagha Agile Systems Private Limited",
+        alternateName: ["Anagha Agile Systems", "AAS-AI.tech"],
+        url: "https://aas-ai.tech",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://aas-ai.tech/logo.png",
+        },
+        sameAs: [
+          "https://in.linkedin.com/company/anagha-agile-systems",
+          "https://x.com/aasaitech",
+        ],
+        foundingDate: "2012",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bengaluru",
+          addressRegion: "Karnataka",
+          addressCountry: "IN",
+        },
+        description:
+          "Full-stack industrial intelligence engineering — embedded hardware, industrial IoT, edge AI, computer vision, and deterministic enterprise platforms.",
+        knowsAbout: [
+          "Industrial Artificial Intelligence",
+          "Edge Intelligence",
+          "Industrial IoT",
+          "Computer Vision",
+          "Deterministic AI Governance",
+          "Manufacturing Analytics",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://aas-ai.tech/#website",
+        url: "https://aas-ai.tech",
+        name: "Anagha Agile Systems (AAS-AI.tech)",
+        publisher: {
+          "@id": "https://aas-ai.tech/#organization",
+        },
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://aas-ai.tech/#smart-analytics-suite",
+        name: "Smart Analytics, Strategic Insights Suite",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web, Linux, Windows",
+        creator: {
+          "@id": "https://aas-ai.tech/#organization",
+        },
+        description:
+          "Industry 4.0 industrial intelligence platform delivering manufacturing analytics, deterministic AI governance, digital signatures, and operational telemetry.",
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#F4F7FC] text-[#071A35] relative overflow-x-hidden">
+      {/* Keep your existing outer wrapper tag */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Global Ambient Aura Orbs */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div className="absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-[#38D9F5]/18 blur-[120px] animate-aura parallax-orb-slow" />
