@@ -1,5 +1,6 @@
 "use client";
 
+import { assetPath } from "@/lib/assetPath";
 import Image from "next/image";
 import React, { useState } from "react";
 
@@ -243,7 +244,7 @@ export const PlatformDashboard: React.FC = () => {
             <div className="rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#040D1E] flex flex-col">
               <div className="relative aspect-[16/10] w-full bg-[#061329] border-b border-white/15 overflow-hidden">
                 <Image
-                  src="/images/smart-analytics-suite.png"
+                  src={assetPath("/images/smart-analytics-suite.png")}
                   alt="Smart Analytics, Strategic Insights Suite — Manufacturing Analytics, Digital Signature & Invoice Generator"
                   width={800}
                   height={500}

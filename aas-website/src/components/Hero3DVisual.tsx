@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import React, { useRef, useState } from "react";
+import { assetPath } from "@/lib/assetPath";
 
 export const Hero3DVisual: React.FC = () => {
   const [xrayMode, setXrayMode] = useState(false);
@@ -336,7 +337,7 @@ export const Hero3DVisual: React.FC = () => {
         {/* Centerpiece Composition: Mutually Exclusive System Photo vs. Architecture Diagram */}
         <div className="relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/40 shadow-inner bg-[#061329]">
           <Image
-            src="/images/robots-line.jpg"
+            src={assetPath("/images/robots-line.jpg")}
             alt="Autonomous Industrial Robotics and Intelligent Systems"
             width={800}
             height={600}

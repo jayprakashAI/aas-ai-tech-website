@@ -1,5 +1,6 @@
 "use client";
 
+import { assetPath } from "@/lib/assetPath";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { MagneticButton } from "./MagneticButton";
@@ -27,8 +28,8 @@ export const Navbar: React.FC = () => {
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-4 pointer-events-none">
       <div
         className={`max-w-7xl mx-auto pointer-events-auto rounded-full transition-all duration-500 ${scrolled
-            ? "glass-pill py-2.5 px-5 sm:px-7 shadow-[0_20px_50px_-12px_rgba(7,26,53,0.14)]"
-            : "bg-white/45 backdrop-blur-xl border border-white/70 py-3.5 px-5 sm:px-7"
+          ? "glass-pill py-2.5 px-5 sm:px-7 shadow-[0_20px_50px_-12px_rgba(7,26,53,0.14)]"
+          : "bg-white/45 backdrop-blur-xl border border-white/70 py-3.5 px-5 sm:px-7"
           }`}
       >
         <div className="flex items-center justify-between">
@@ -37,7 +38,7 @@ export const Navbar: React.FC = () => {
             <div className="relative">
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#1769D2] via-[#38D9F5] to-[#D6A63C] opacity-60 blur-sm group-hover:opacity-95 transition-opacity" />
               <Image
-                src="/logo.png"
+                src={assetPath("/logo.png")}
                 alt="Anagha Agile Systems Logo"
                 width={56}
                 height={56}
