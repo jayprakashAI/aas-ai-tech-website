@@ -31,18 +31,20 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
+        working-directory: ./aas-website
         run: npm install
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Build static site
+        working-directory: ./aas-website
         run: npm run build
 
       - name: Upload static artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./aas-website/out
 
   deploy:
     environment:
