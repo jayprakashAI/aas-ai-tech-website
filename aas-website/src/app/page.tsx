@@ -6,9 +6,9 @@ import { MagneticButton } from "@/components/MagneticButton";
 import { Navbar } from "@/components/Navbar";
 import { PlatformDashboard } from "@/components/PlatformDashboard";
 import { XRayGlassCard } from "@/components/XRayGlassCard";
+import { assetPath } from "@/lib/assetPath";
 import Image from "next/image";
 import React, { useState } from "react";
-
 interface ArchitectureStage {
   n: string;
   role: string;
@@ -517,7 +517,7 @@ export default function Home() {
               <div className="obsidian-glass xray-grid-dark rounded-[32px] overflow-hidden flex flex-col justify-between p-6 text-white relative">
                 <div className="relative rounded-2xl overflow-hidden h-64 sm:h-72 border border-white/15">
                   <Image
-                    src="/images/edge-device.jpg"
+                    src={assetPath("/images/edge-device.jpg")}
                     alt="On-site industrial edge computing hardware"
                     width={600}
                     height={700}
@@ -694,7 +694,7 @@ export default function Home() {
               >
                 <div className="relative h-48 overflow-hidden rounded-t-[30px]">
                   <Image
-                    src={s.img}
+                    src={assetPath(s.img)}
                     alt={s.title}
                     width={600}
                     height={400}
@@ -889,7 +889,7 @@ export default function Home() {
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1.5 rounded-2xl bg-gradient-to-tr from-[#1769D2] via-[#38D9F5] to-[#D6A63C] opacity-45 blur-md" />
                   <Image
-                    src="/logo.png"
+                    src={assetPath("logo.png")}
                     alt="Anagha Agile Systems Official Robotic Emblem"
                     width={96}
                     height={96}
@@ -1149,7 +1149,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-[#4B5E78]">
           <div className="flex items-center gap-3.5">
             <Image
-              src="/logo.png"
+              src={assetPath("/logo.png")}
               alt="Anagha Agile Systems"
               width={52}
               height={52}
