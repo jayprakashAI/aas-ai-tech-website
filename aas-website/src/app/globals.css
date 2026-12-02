@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #071A35;
+  --color-deep: #0B2D59;
+  --color-electric: #1769D2;
+  --color-cyan: #38D9F5;
+  --color-ice: #F3F7FC;
+  --color-steel: #8495AA;
+  --color-gold: #D6A63C;
+  --color-gold-soft: #E8C97A;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
+  --font-display: var(--font-space), ui-sans-serif, system-ui;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #071A35;
+  color: #F3F7FC;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Premium glass */
+.glass {
+  background: linear-gradient(135deg, rgba(11, 45, 89, 0.55) 0%, rgba(7, 26, 53, 0.65) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 217, 245, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-light {
+  background: rgba(243, 247, 252, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(23, 105, 210, 0.12);
+  box-shadow: 0 10px 40px rgba(7, 26, 53, 0.08);
+  color: #071A35;
+}
+
+/* Aura glow */
+.aura-glow {
+  position: relative;
+}
+.aura-glow::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(56, 217, 245, 0.22) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(40px);
+}
+
+.gold-glow::before {
+  background: radial-gradient(circle, rgba(214, 166, 60, 0.18) 0%, transparent 65%);
+}
+
+/* Section rhythm */
+.section-padding {
+  padding: 5.5rem 1.5rem;
+}
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 7.5rem 2rem;
+  }
+}
+
+/* Subtle grid background */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(56, 217, 245, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 217, 245, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Light section */
+.light-section {
+  background: #F3F7FC;
+  color: #071A35;
+}
+.light-section .text-steel {
+  color: #4B5E78;
+}
